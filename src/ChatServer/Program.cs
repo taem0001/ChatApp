@@ -1,9 +1,7 @@
 ﻿using System.Collections.Concurrent;
 using System.Data;
 using System.Net;
-using System.Net.Quic;
 using System.Net.Sockets;
-using System.Reflection.Metadata;
 using System.Text;
 
 namespace ChatServer
@@ -188,7 +186,7 @@ namespace ChatServer
             var tasks = clients
                 .Where(c => except is null || !ReferenceEquals(c, except))
                 .Select(c => c.SendAsync(msg));
-            
+
             await Task.WhenAll(tasks);
         }
 
