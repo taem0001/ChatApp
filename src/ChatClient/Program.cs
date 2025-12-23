@@ -61,7 +61,7 @@ namespace ChatClient
                 {
                     await writer.WriteLineAsync("NICK " + input[6..].Trim());
                 }
-                else if (input.StartsWith("/w", StringComparison.OrdinalIgnoreCase))
+                else if (input.StartsWith("/w ", StringComparison.OrdinalIgnoreCase))
                 {
                     // /w <to> <msg>
                     var rest = input[3..].Trim();
